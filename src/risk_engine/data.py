@@ -50,7 +50,11 @@ def download_prices(cfg: dict[str, Any], refresh: bool = False) -> pd.DataFrame:
     import yfinance as yf
 
     tickers: list[str] = cfg["data"]["tickers"]
-    end = pd.Timestamp(cfg["data"]["end_date"] or pd.Timestamp.today().normalize())
+    # end_date is the last trading day to include. yfinance's `end` is exclusive,
+    # so request up to the following day; the window starts `years` before that.
+    last = cfg["data"]["end_date"]
+    end = (pd.Timestamp(last) + pd.Timedelta(days=1) if last
+           else pd.Timestamp.today().normalize())
     start = end - pd.DateOffset(years=cfg["data"]["years"])
     try:
         raw = yf.download(

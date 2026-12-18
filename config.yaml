@@ -7,7 +7,7 @@ seed: 42                      # seed for anything random
 data:
   tickers: [SPY, AAPL, NVDA]  # underlyings (the stocks/ETF the options are written on)
   years: 5                    # history length: five years of daily adjusted closes
-  end_date: null              # null = today on first download; the cache then fixes the window
+  end_date: "2026-12-17"      # last trading day included (pins the 5-year window); null = up to yesterday
   cache_dir: data             # cached prices (parquet) so reruns use identical data
   min_rows: 1000              # fail loudly if fewer rows than this survive cleaning
 
