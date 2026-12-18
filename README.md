@@ -50,3 +50,9 @@ uv run pytest -q
 - **Few breaches, low test power:** with about 10 expected breaches, the
   Kupiec and Christoffersen tests can only detect large miscalibration, and a
   single pair of consecutive breaches can drive the independence result.
+- **Stress tests:** instantaneous, parallel shocks. All three underlyings move
+  by the same percentage and the same vol shift at once (perfect correlation),
+  with no time decay and stressed vol floored at 5%.
+- **Taylor approximation:** delta-gamma-vega only, per underlying. It ignores
+  cross terms (vanna: delta's sensitivity to vol) and higher-order terms, which
+  is why its error grows for large combined spot and vol shocks.

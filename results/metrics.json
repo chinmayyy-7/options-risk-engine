@@ -61,6 +61,22 @@
       "NVDA"
     ]
   },
+  "stress": {
+    "as_of": "2026-12-17",
+    "n_cells": 35,
+    "named": {
+      "Crash": -43525.38,
+      "Squeeze": -75585.61,
+      "Vol crush": 42303.91
+    },
+    "taylor_max_abs_error": 47592.42,
+    "taylor_max_error_spot": 0.2,
+    "taylor_max_error_vol": 0.1,
+    "taylor_mean_abs_error": 9993.97,
+    "worst_pnl": -175122.65,
+    "worst_spot": 0.2,
+    "worst_vol": 0.1
+  },
   "var": {
     "mean_hist_var_99": 15470.97,
     "mean_param_var_99": 9531.26,
