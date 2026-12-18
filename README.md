@@ -32,3 +32,8 @@ uv run pytest -q
   are American; early exercise is ignored.
 - **No skew or term structure:** one volatility per underlying is used for
   every strike and expiry.
+- **Single fixed book structure, no hedging:** the same five positions per
+  underlying are re-struck every 21 trading days. The book is not delta-hedged,
+  so it carries a directional (net short) delta as well as short gamma and vega.
+- **No transaction costs:** positions are struck, rolled and valued at model
+  value with no bid-ask spread, commissions or slippage.

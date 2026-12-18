@@ -1,4 +1,20 @@
 {
+  "book": {
+    "as_of": "2026-12-17",
+    "n_positions": 15,
+    "net_dollar_delta": -334683.79,
+    "net_dollar_gamma_1pct": -57786.66,
+    "net_theta_per_day": 1154.98,
+    "net_value": -163635.06,
+    "net_vega_per_vol_pt": -4020.5,
+    "short_gamma": true,
+    "short_vega": true,
+    "underlyings": [
+      "SPY",
+      "AAPL",
+      "NVDA"
+    ]
+  },
   "data": {
     "end": "2026-12-17",
     "n_rows": 1223,
