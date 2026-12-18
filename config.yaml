@@ -1,0 +1,60 @@
+# Options and Portfolio Risk Engine: all modelling assumptions live here.
+# Every simplification below is also listed in README.md under
+# "Assumptions and limitations".
+
+seed: 42                      # seed for anything random
+
+data:
+  tickers: [SPY, AAPL, NVDA]  # underlyings (the stocks/ETF the options are written on)
+  years: 5                    # history length: five years of daily adjusted closes
+  end_date: null              # null = today on first download; the cache then fixes the window
+  cache_dir: data             # cached prices (parquet) so reruns use identical data
+  min_rows: 1000              # fail loudly if fewer rows than this survive cleaning
+
+market:
+  risk_free_rate: 0.04        # constant 4.0% per year (simplification)
+  dividend_yield: 0.0         # zero dividends for all underlyings (simplification)
+  day_count: 252              # trading days per year
+  contract_multiplier: 100    # one listed option contract covers 100 shares
+
+volatility:
+  window: 30                  # trailing window (days) for realised volatility
+  vol_floor: 0.10             # realised vol floored at 10% (annualised)
+  # Realised vol is a proxy for implied vol: no historical option chains are
+  # used, so option values are model values, not market-calibrated prices.
+
+book:
+  tenor_days: 63              # each option expires 63 trading days after it is struck
+  rebalance_days: 21          # the book is re-struck every 21 trading days
+  # Same five positions per underlying -> 15 positions in total.
+  # moneyness = strike / spot at the rebalance date; contracts < 0 means short.
+  positions:
+    - {kind: call, moneyness: 1.00, contracts: -10}   # short at-the-money call
+    - {kind: put,  moneyness: 1.00, contracts: -10}   # short at-the-money put
+    - {kind: call, moneyness: 1.10, contracts: 5}     # long 10% out-of-the-money call
+    - {kind: put,  moneyness: 0.90, contracts: 5}     # long 10% out-of-the-money put
+    - {kind: call, moneyness: 1.05, contracts: -5}    # short 5% out-of-the-money call
+
+var:
+  horizon_days: 1
+  confidence: 0.99            # 99% Value-at-Risk
+  window: 250                 # estimation window (trading days)
+  es_confidence: 0.975        # Expected Shortfall at 97.5%
+
+stress:
+  spot_shocks: [-0.20, -0.10, -0.05, 0.0, 0.05, 0.10, 0.20]
+  vol_shifts: [-0.10, -0.05, 0.0, 0.05, 0.10]   # in vol points (0.05 = 5 vol points)
+  stressed_vol_floor: 0.05
+  scenarios:
+    Crash:     {spot: -0.20, vol: 0.10}
+    Squeeze:   {spot: 0.10,  vol: 0.05}
+    Vol crush: {spot: 0.0,   vol: -0.10}
+
+limits:
+  # Calibration rule: each limit = 1.25 x the median of that measure over the
+  # backtest period. Values are computed by limits.py, never typed by hand.
+  calibration_multiple: 1.25
+  warning_level: 0.80         # utilisation 80-100% = warning, >100% = breach
+
+paths:
+  results_dir: results

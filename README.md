@@ -1,0 +1,29 @@
+# options-risk-engine
+
+A Python risk engine for a 15-position equity options book on SPY, AAPL and NVDA:
+Black-Scholes pricing and Greeks, 1-day 99% VaR (historical and parametric),
+VaR backtests, stress tests and a limit report.
+
+*Work in progress. Results tables are generated from `results/metrics.json`.*
+
+## How to run
+
+```bash
+uv sync
+uv run python -m risk_engine.data   # download/cache prices, print data window
+uv run pytest -q
+```
+
+## Assumptions and limitations
+
+- **Data:** five years of daily adjusted closes from yfinance, cached to
+  `data/prices.parquet`. Only dates where all three tickers trade are kept.
+  Adjusted prices fold dividends and splits into the price history.
+- **Realised vol as a proxy for implied vol:** volatility is the 30-day trailing
+  realised volatility (standard deviation of daily log returns x sqrt(252)),
+  floored at 10%. No historical option chains are used, so option values are
+  model values driven by realised vol, not market-calibrated prices.
+- **Vol changes from floored vol:** daily log vol changes are computed on the
+  floored series, so they are zero on days where the floor binds.
+- **Zero dividends:** dividend yield is 0 for all underlyings.
+- **Constant risk-free rate:** 4.0% per year throughout.
