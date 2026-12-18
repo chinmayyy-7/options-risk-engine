@@ -27,3 +27,8 @@ uv run pytest -q
   floored series, so they are zero on days where the floor binds.
 - **Zero dividends:** dividend yield is 0 for all underlyings.
 - **Constant risk-free rate:** 4.0% per year throughout.
+- **Black-Scholes model:** European exercise, log-normal prices, constant vol
+  and rate over each option's life. Listed single-stock options (AAPL, NVDA)
+  are American; early exercise is ignored.
+- **No skew or term structure:** one volatility per underlying is used for
+  every strike and expiry.
