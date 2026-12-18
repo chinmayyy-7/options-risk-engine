@@ -37,3 +37,11 @@ uv run pytest -q
   so it carries a directional (net short) delta as well as short gamma and vega.
 - **No transaction costs:** positions are struck, rolled and valued at model
   value with no bid-ask spread, commissions or slippage.
+- **Historical VaR window:** 250 days, equally weighted. The 1% quantile of 250
+  outcomes is interpolated between the 2nd and 3rd worst days, so the estimate
+  is driven by very few observations.
+- **Scenario vols:** historical log vol changes are applied to today's vol and
+  floored at 10%. Vol moves are realised-vol moves, not implied-vol moves.
+- **Parametric VaR:** delta-normal with zero mean. It ignores gamma, vega and
+  fat tails by construction, which is the point of comparing it with
+  historical simulation.

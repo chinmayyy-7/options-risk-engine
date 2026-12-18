@@ -27,5 +27,13 @@
       "AAPL",
       "NVDA"
     ]
+  },
+  "var_today": {
+    "as_of": "2026-12-17",
+    "hist_es_975": 33708.69,
+    "hist_var_99": 30176.9,
+    "param_es_975": 9596.25,
+    "param_var_99": 9549.23,
+    "ratio_param_to_hist": 0.3164
   }
 }
