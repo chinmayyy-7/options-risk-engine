@@ -140,11 +140,12 @@ def book_greeks(
     return by
 
 
-if __name__ == "__main__":
+def run(cfg: dict[str, Any] | None = None, md: Any = None) -> Any:
+    """Compute and save this module's outputs for the latest data; print a summary."""
     from risk_engine.data import load_market_data
 
-    cfg = load_config()
-    md = load_market_data(cfg)
+    cfg = cfg or load_config()
+    md = md if md is not None else load_market_data(cfg)
     date = md.prices.index[-1]
     spots, vols = md.prices.iloc[-1], md.vols.iloc[-1]
     book = build_book(spots, date, cfg)
@@ -179,3 +180,8 @@ if __name__ == "__main__":
         },
     )
     print(f"\nNet short gamma: {short_gamma}   Net short vega: {short_vega}")
+    return g
+
+
+if __name__ == "__main__":
+    run()

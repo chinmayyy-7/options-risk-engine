@@ -1,0 +1,9 @@
+limit_name,median_backtest,limit,source,current,utilisation,status,breach_days,breach_day_share
+abs_dollar_delta_SPY,200819.8548,251024.8185,1.25 x median,194110.0412,0.7733,OK,358,0.3679
+abs_vega_SPY,1930.9566,2413.6958,1.25 x median,2413.3787,0.9999,warning,255,0.2621
+abs_dollar_delta_AAPL,73951.7387,92439.6734,1.25 x median,83833.9611,0.9069,warning,366,0.3762
+abs_vega_AAPL,668.5548,835.6934,1.25 x median,1206.4075,1.4436,breach,212,0.2179
+abs_dollar_delta_NVDA,38760.0527,48450.0659,1.25 x median,56739.7875,1.1711,breach,378,0.3885
+abs_vega_NVDA,327.1466,408.9333,1.25 x median,400.7127,0.9799,warning,346,0.3556
+hist_var_99,15252.0622,19065.0777,1.25 x median,30176.8998,1.5828,breach,216,0.222
+worst_stress_loss,156449.8453,195562.3066,1.25 x median,175122.6519,0.8955,warning,217,0.223

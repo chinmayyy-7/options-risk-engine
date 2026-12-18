@@ -56,3 +56,9 @@ uv run pytest -q
 - **Taylor approximation:** delta-gamma-vega only, per underlying. It ignores
   cross terms (vanna: delta's sensitivity to vol) and higher-order terms, which
   is why its error grows for large combined spot and vol shocks.
+- **Limits are calibrated in-sample:** each limit is 1.25 x the median of its
+  measure over the same backtest period it is then checked against, so the
+  breach-day counts describe history rather than test the limits. Because the
+  book holds a fixed number of contracts, its dollar exposures grow as prices
+  rise, so a full-period median is a low bar for recent, higher-priced years.
+  The rule is a transparent starting point, not a recommended limit.

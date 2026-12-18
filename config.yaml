@@ -53,8 +53,17 @@ stress:
 limits:
   # Calibration rule: each limit = 1.25 x the median of that measure over the
   # backtest period. Values are computed by limits.py, never typed by hand.
+  # Measures are taken for the book held at each backtest forecast close.
+  # Note: limits are calibrated on the same period they are then checked
+  # against (in-sample), so breach-day counts describe the history, not a test.
   calibration_multiple: 1.25
   warning_level: 0.80         # utilisation 80-100% = warning, >100% = breach
+  measures:                   # what is limited (absolute values, $)
+    - abs_dollar_delta        # per underlying
+    - abs_vega                # per underlying, $ per vol point
+    - hist_var_99             # portfolio 1-day 99% historical VaR
+    - worst_stress_loss       # largest loss over the 35-cell stress grid
+  overrides: {}               # optional manual limits, e.g. {hist_var_99: 25000}; empty = use the rule
 
 paths:
   results_dir: results

@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.scripts]
-risk-engine = "risk_engine:main"
+risk-engine = "risk_engine.run_all:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]

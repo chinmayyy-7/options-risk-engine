@@ -61,6 +61,86 @@
       "NVDA"
     ]
   },
+  "limits": {
+    "as_of": "2026-12-17",
+    "breach_days": {
+      "abs_dollar_delta_AAPL": 366,
+      "abs_dollar_delta_NVDA": 378,
+      "abs_dollar_delta_SPY": 358,
+      "abs_vega_AAPL": 212,
+      "abs_vega_NVDA": 346,
+      "abs_vega_SPY": 255,
+      "hist_var_99": 216,
+      "worst_stress_loss": 217
+    },
+    "current_breaches": [
+      "abs_vega_AAPL",
+      "abs_dollar_delta_NVDA",
+      "hist_var_99"
+    ],
+    "n_current_breaches": 3,
+    "n_current_warnings": 4,
+    "n_limits": 8,
+    "rule": "limit = 1.25 x median over backtest (2023-02-01 to 2026-12-16)",
+    "table": {
+      "abs_dollar_delta_AAPL": {
+        "breach_days": 366,
+        "current": 83833.96,
+        "limit": 92439.67,
+        "status": "warning",
+        "utilisation": 0.9069
+      },
+      "abs_dollar_delta_NVDA": {
+        "breach_days": 378,
+        "current": 56739.79,
+        "limit": 48450.07,
+        "status": "breach",
+        "utilisation": 1.1711
+      },
+      "abs_dollar_delta_SPY": {
+        "breach_days": 358,
+        "current": 194110.04,
+        "limit": 251024.82,
+        "status": "OK",
+        "utilisation": 0.7733
+      },
+      "abs_vega_AAPL": {
+        "breach_days": 212,
+        "current": 1206.41,
+        "limit": 835.69,
+        "status": "breach",
+        "utilisation": 1.4436
+      },
+      "abs_vega_NVDA": {
+        "breach_days": 346,
+        "current": 400.71,
+        "limit": 408.93,
+        "status": "warning",
+        "utilisation": 0.9799
+      },
+      "abs_vega_SPY": {
+        "breach_days": 255,
+        "current": 2413.38,
+        "limit": 2413.7,
+        "status": "warning",
+        "utilisation": 0.9999
+      },
+      "hist_var_99": {
+        "breach_days": 216,
+        "current": 30176.9,
+        "limit": 19065.08,
+        "status": "breach",
+        "utilisation": 1.5828
+      },
+      "worst_stress_loss": {
+        "breach_days": 217,
+        "current": 175122.65,
+        "limit": 195562.31,
+        "status": "warning",
+        "utilisation": 0.8955
+      }
+    }
+  },
   "stress": {
     "as_of": "2026-12-17",
     "n_cells": 35,
@@ -76,6 +156,12 @@
     "worst_pnl": -175122.65,
     "worst_spot": 0.2,
     "worst_vol": 0.1
+  },
+  "tests": {
+    "n_errors": 0,
+    "n_failed": 0,
+    "n_passed": 48,
+    "summary": "48 passed in 1.53s"
   },
   "var": {
     "mean_hist_var_99": 15470.97,

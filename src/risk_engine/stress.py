@@ -102,13 +102,14 @@ def pivot(grid: pd.DataFrame, col: str) -> pd.DataFrame:
     return grid.pivot(index="spot_shock", columns="vol_shift", values=col)
 
 
-if __name__ == "__main__":
+def run(cfg: dict[str, Any] | None = None, md: Any = None) -> Any:
+    """Compute and save this module's outputs for the latest data; print a summary."""
     from risk_engine.book import build_book
     from risk_engine.config import results_dir, update_metrics
     from risk_engine.data import load_market_data
 
-    cfg = load_config()
-    md = load_market_data(cfg)
+    cfg = cfg or load_config()
+    md = md if md is not None else load_market_data(cfg)
     date = md.prices.index[-1]
     spots, vols = md.prices.loc[date], md.vols.loc[date]
     book = build_book(spots, date, cfg)
@@ -154,3 +155,8 @@ if __name__ == "__main__":
     print(fmt(pivot(grid, "taylor_error")).to_string())
     print(f"\nMean |error| ${abs_err.mean():,.0f}   Max |error| ${abs_err.max():,.0f} "
           f"at spot {worst_err['spot_shock']:+.0%}, vol {worst_err['vol_shift'] * 100:+.0f} pts")
+    return grid
+
+
+if __name__ == "__main__":
+    run()

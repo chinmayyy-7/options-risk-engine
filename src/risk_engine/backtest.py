@@ -180,12 +180,13 @@ def summarize(bt: pd.DataFrame, cfg: dict[str, Any] | None = None) -> dict[str, 
     return out
 
 
-if __name__ == "__main__":
+def run(cfg: dict[str, Any] | None = None, md: Any = None) -> Any:
+    """Compute and save this module's outputs for the latest data; print a summary."""
     from risk_engine.config import results_dir, update_metrics
     from risk_engine.data import load_market_data
 
-    cfg = load_config()
-    md = load_market_data(cfg)
+    cfg = cfg or load_config()
+    md = md if md is not None else load_market_data(cfg)
     bt = run_backtest(md, cfg)
     tables = results_dir(cfg) / "tables"
     tables.mkdir(exist_ok=True)
@@ -215,3 +216,8 @@ if __name__ == "__main__":
         print(f"  {r['interpretation']}\n")
     print(f"Mean parametric/historical VaR ratio: {var_summary['mean_ratio_param_to_hist']:.3f} "
           f"(parametric lower on {var_summary['share_days_param_below_hist']:.0%} of days)")
+    return bt
+
+
+if __name__ == "__main__":
+    run()
