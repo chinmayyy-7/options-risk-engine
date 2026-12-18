@@ -22,6 +22,7 @@ def run_tests(cfg: dict) -> dict:
     proc = subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=ROOT,
                           capture_output=True, text=True)
     summary = proc.stdout.strip().splitlines()[-1] if proc.stdout.strip() else ""
+    summary = re.sub(r" in [\d.]+s.*$", "", summary)  # drop timing so reruns are identical
     count = lambda word: int(m.group(1)) if (m := re.search(rf"(\d+) {word}", summary)) else 0  # noqa: E731
     res = {"n_passed": count("passed"), "n_failed": count("failed"),
            "n_errors": count("error"), "summary": summary}
