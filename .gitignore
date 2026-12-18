@@ -13,3 +13,7 @@ wheels/
 .pytest_cache/
 .DS_Store
 venv.nosync/
+
+# Private build instructions (kept locally, not published)
+SPEC.md
+CLAUDE.md
