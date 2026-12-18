@@ -160,8 +160,8 @@
   "tests": {
     "n_errors": 0,
     "n_failed": 0,
-    "n_passed": 48,
-    "summary": "48 passed in 1.53s"
+    "n_passed": 52,
+    "summary": "52 passed in 1.51s"
   },
   "var": {
     "mean_hist_var_99": 15470.97,

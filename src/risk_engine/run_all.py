@@ -1,4 +1,4 @@
-"""Run the whole pipeline: tests, data, book, VaR, backtest, stress, limits, report.
+"""Run the whole pipeline: tests, data, book, VaR, backtest, stress, limits, report, write-up.
 
     uv run python -m risk_engine.run_all
 
@@ -12,7 +12,7 @@ import re
 import subprocess
 import sys
 
-from risk_engine import backtest, book, limits, report, stress, var
+from risk_engine import backtest, book, limits, report, stress, var, writeup
 from risk_engine.config import ROOT, load_config, update_metrics
 from risk_engine.data import load_market_data
 
@@ -58,6 +58,8 @@ def main() -> None:
     limits.run(cfg, md, bt)
     banner("8. Report")
     report.run(cfg)
+    banner("9. README results and cv_numbers.md")
+    writeup.run(cfg)
 
 
 if __name__ == "__main__":
