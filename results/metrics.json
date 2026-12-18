@@ -1,4 +1,37 @@
 {
+  "backtest": {
+    "end": "2026-12-17",
+    "historical": {
+      "breach_rate": 0.01131,
+      "breaches": 11,
+      "breaches_last_250": 3,
+      "cc_lr": 8.2078,
+      "cc_p": 0.016507928822832734,
+      "christoffersen_lr": 8.0472,
+      "christoffersen_p": 0.0045574956164686625,
+      "expected": 9.73,
+      "interpretation": "11 breaches vs 9.7 expected (1.13% vs 1%). Kupiec fails to reject correct coverage at the 5% level (p=0.689); Christoffersen rejects independence of breaches (p=0.00456); conditional coverage rejects (p=0.0165). Basel zone over the last 250 days: green (3 breaches).",
+      "kupiec_lr": 0.1607,
+      "kupiec_p": 0.6885446162925248,
+      "traffic_light": "green"
+    },
+    "n_obs": 973,
+    "parametric": {
+      "breach_rate": 0.05139,
+      "breaches": 50,
+      "breaches_last_250": 15,
+      "cc_lr": 88.8393,
+      "cc_p": 5.1144127215478987e-20,
+      "christoffersen_lr": 3.9909,
+      "christoffersen_p": 0.04574671842513989,
+      "expected": 9.73,
+      "interpretation": "50 breaches vs 9.7 expected (5.14% vs 1%). Kupiec rejects correct coverage at the 5% level (p=3.22e-20); Christoffersen rejects independence of breaches (p=0.0457); conditional coverage rejects (p=5.11e-20). Basel zone over the last 250 days: red (15 breaches).",
+      "kupiec_lr": 84.8484,
+      "kupiec_p": 3.2214429506877094e-20,
+      "traffic_light": "red"
+    },
+    "start": "2023-02-02"
+  },
   "book": {
     "as_of": "2026-12-17",
     "n_positions": 15,
@@ -27,6 +60,13 @@
       "AAPL",
       "NVDA"
     ]
+  },
+  "var": {
+    "mean_hist_var_99": 15470.97,
+    "mean_param_var_99": 9531.26,
+    "mean_ratio_param_to_hist": 0.5865,
+    "median_ratio_param_to_hist": 0.6069,
+    "share_days_param_below_hist": 0.9702
   },
   "var_today": {
     "as_of": "2026-12-17",

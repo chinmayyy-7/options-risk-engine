@@ -45,3 +45,8 @@ uv run pytest -q
 - **Parametric VaR:** delta-normal with zero mean. It ignores gamma, vega and
   fat tails by construction, which is the point of comparing it with
   historical simulation.
+- **Backtest P&L is model P&L:** realised daily P&L is the change in the book's
+  Black-Scholes value (realised-vol inputs), not traded option prices.
+- **Few breaches, low test power:** with about 10 expected breaches, the
+  Kupiec and Christoffersen tests can only detect large miscalibration, and a
+  single pair of consecutive breaches can drive the independence result.
